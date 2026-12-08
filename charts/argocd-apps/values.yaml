@@ -617,12 +617,12 @@ argoconfig:
           # build's chart and its immutable image. Roll forward by changing both.
           repoURL: ghcr.io/paimonsoror/charts
           chart: telltale
-          targetRevision: 0.12.0-edge.594
+          targetRevision: 0.12.0-edge.595
           helm:
             values: |-
               mode: scaled
               image:
-                tag: sha-83d7c64
+                tag: sha-1661e2d
               # The data from the earlier chart (cluster identity, users, query log).
               persistence:
                 existingClaim: telltaledns
