@@ -715,6 +715,8 @@ argoconfig:
                 # Quad9 only (filtered: malware and phishing domains blocked; validates DNSSEC), over DoT
                 # at its two anycast addresses. Cloudflare's 1.1.1.1 doesn't filter, so with both in a
                 # "fastest" group the filtering depended on which answered first (2026-10-07).
+                # Cloudflare is only a backup (2026-12-13): asked while both Quad9 upstreams are
+                # benched, never in the same group as a member, so the filtering stays Quad9's.
                 [[upstream]]
                 name = "quad9-tls-1"
                 url = "tls://9.9.9.9"
@@ -725,9 +727,20 @@ argoconfig:
                 url = "tls://149.112.112.112"
                 tls_server_name = "dns.quad9.net"
 
+                [[upstream]]
+                name = "cloudflare-tls-1"
+                url = "tls://1.1.1.1"
+                tls_server_name = "cloudflare-dns.com"
+
+                [[upstream]]
+                name = "cloudflare-tls-2"
+                url = "tls://1.0.0.1"
+                tls_server_name = "cloudflare-dns.com"
+
                 [[upstream_group]]
                 name = "default"
                 members = ["quad9-tls-1", "quad9-tls-2"]
+                backup = ["cloudflare-tls-1", "cloudflare-tls-2"]
                 strategy = "fastest"
 
                 # DNSSEC validation off (2026-10-08): in permissive mode every uncached lookup took
