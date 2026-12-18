@@ -712,6 +712,17 @@ argoconfig:
                 group = "authentik Admins"
                 role = "admin"
 
+                # Log shipping (OBS-010): audit, anomaly and annotation records go as CEF over syslog
+                # (UDP) to Vector (NodePort 30000 on the homelab node), which sends them on to Loki
+                # as job="syslog", source="CEF". One shared sink: the primary replicates it to the Pi
+                # and the resolver pods. DNS queries are not shipped yet.
+                [[telemetry.sink]]
+                name = "vector"
+                type = "syslog"
+                address = "udp://192.168.5.2:30000"
+                format = "cef"
+                streams = ["audit", "anomalies", "annotations"]
+
                 # Quad9 only (filtered: malware and phishing domains blocked; validates DNSSEC), over DoT
                 # at its two anycast addresses. Cloudflare's 1.1.1.1 doesn't filter, so with both in a
                 # "fastest" group the filtering depended on which answered first (2026-10-07).
