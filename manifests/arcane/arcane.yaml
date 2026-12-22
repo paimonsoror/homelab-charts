@@ -33,6 +33,8 @@ spec:
         app.kubernetes.io/name: arcane
         app.kubernetes.io/instance: arcane
     spec:
+      # A Service named "arcane" would inject ARCANE_PORT=tcp://..., which v3 reads as its listen port.
+      enableServiceLinks: false
       containers:
         - name: arcane
           image: ghcr.io/getarcaneapp/manager:v3.4.2
