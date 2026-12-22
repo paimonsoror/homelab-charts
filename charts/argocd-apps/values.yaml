@@ -1658,6 +1658,12 @@ argoconfig:
                         - targets: [ 'truenas.sororlab.dev:20489' ]
               grafana:
                 enabled: true
+                additionalDataSources:
+                  - name: Loki (v3)
+                    type: loki
+                    uid: loki-v3
+                    access: proxy
+                    url: http://loki-v3.loki.svc.cluster.local:3100
                 admin:
                   existingSecret: prometheus-grafana-admin
                 # Client id/secret come from the grafana-sso Secret (keys below), created manually:
@@ -1947,7 +1953,7 @@ argoconfig:
                     inputs:
                       - ensure_host      
                       - parse_syslog_cef
-                    endpoint: http://loki-loki-distributed-distributor.loki.svc.cluster.local:3100
+                    endpoint: http://loki-v3.loki.svc.cluster.local:3100
                     encoding:
                       codec: json
                     labels:
