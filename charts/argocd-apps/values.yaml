@@ -1279,13 +1279,13 @@ argoconfig:
         project: default
         source:
           repoURL: https://helm.releases.hashicorp.com
-          targetRevision: 0.34.1
+          targetRevision: 0.35.0
           chart: vault
           helm:
             # Canonical copy: github.com/paimonsoror/courier deploy/phase0/vault-values.yaml
             values: |-
               # Vault Community Edition for the Courier proof of value.
-              # Chart: hashicorp/vault 0.34.1 (Vault 2.0.4) from https://helm.releases.hashicorp.com
+              # Chart: hashicorp/vault 0.35.0 (Vault 2.2.3) from https://helm.releases.hashicorp.com
               #
               # This file is canonical; the ArgoCD Application in homelab-charts inlines a copy.
               #
@@ -1303,7 +1303,7 @@ argoconfig:
               server:
                 image:
                   repository: hashicorp/vault
-                  tag: "2.0.4"
+                  tag: "2.2.3"
                 logFormat: json
 
                 extraSecretEnvironmentVars:
@@ -1419,7 +1419,7 @@ argoconfig:
         project: default
         source:
           repoURL: https://charts.external-secrets.io
-          targetRevision: 2.10.0
+          targetRevision: 3.0.0
           chart: external-secrets
           helm:
             values: |-
