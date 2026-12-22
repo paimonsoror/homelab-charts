@@ -5,6 +5,8 @@ argoconfig:
   repositories:
     - name: telltale-charts
       url: ghcr.io/paimonsoror/charts
+    - name: immich-charts
+      url: ghcr.io/immich-app/immich-charts
   application:
     ####################################
     ### Start of LLM Related Charts ###
@@ -285,8 +287,8 @@ argoconfig:
       spec:
         project: default
         source:
-          repoURL: https://immich-app.github.io/immich-charts
-          targetRevision: 0.12.0
+          repoURL: ghcr.io/immich-app/immich-charts  # OCI only from chart 0.13; see argoconfig.repositories
+          targetRevision: 0.14.0
           helm:
             values: |-
               controllers:
@@ -294,7 +296,7 @@ argoconfig:
                   containers:
                     main:
                       image:
-                        tag: v3.3.1
+                        tag: v4.0.1
                       env:
                         DB_HOSTNAME:
                           valueFrom:
@@ -372,6 +374,8 @@ argoconfig:
           chart: immich-power-tools
           helm:
             values: |-
+              image:
+                tag: v0.26.0
               config:
                 immichUrl: http://immich-server.immich.svc.cluster.local:2283
                 externalImmichUrl: https://immich.sororlab.dev
