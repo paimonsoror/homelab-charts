@@ -125,7 +125,7 @@ argoconfig:
         project: default
         source:
           repoURL: https://cloudnative-pg.github.io/charts
-          targetRevision: 0.29.0
+          targetRevision: 0.30.0
           chart: cloudnative-pg
         destination:
           server: 'https://kubernetes.default.svc'
@@ -172,7 +172,7 @@ argoconfig:
         project: default
         source:
           repoURL: https://backstage.github.io/charts
-          targetRevision: 2.10.1
+          targetRevision: 2.13.0
           chart: backstage
           helm:
             values: |-
@@ -263,7 +263,7 @@ argoconfig:
         project: default
         source:
           repoURL: https://charts.jetstack.io
-          targetRevision: v1.21.2
+          targetRevision: v1.22.0
           chart: cert-manager
           helm:
             values: |-
@@ -418,7 +418,7 @@ argoconfig:
         source:
           repoURL: https://github.com/coder/code-server
           path: ci/helm-chart
-          targetRevision: v4.137.0
+          targetRevision: v4.151.0
           helm:
             values: |-
               existingSecret: code-password
@@ -979,13 +979,13 @@ argoconfig:
         project: default
         source: 
           repoURL: https://mojo2600.github.io/pihole-kubernetes
-          targetRevision: 2.35.0
+          targetRevision: 2.39.0
           chart: pihole
           helm:
             values: |-
               image:
                 repository: "pihole/pihole"
-                tag: "2025.10.0"
+                tag: "2026.12.0"
               extraEnvVars:
                 PIHOLE_UID: 3005
                 PIHOLE_GID: 3003
@@ -1096,7 +1096,7 @@ argoconfig:
         project: default
         source:
           repoURL: 'https://pajikos.github.io/home-assistant-helm-chart'
-          targetRevision: 0.3.80
+          targetRevision: 0.3.98
           helm:
             values: |-
               ingress:
@@ -1442,7 +1442,7 @@ argoconfig:
         project: default
         source:
           repoURL: 'https://prometheus-community.github.io/helm-charts'
-          targetRevision: 3.8.0
+          targetRevision: 3.11.2
           helm:
             values: |-
               ingress:
@@ -1656,7 +1656,7 @@ argoconfig:
                 repository: louislam/uptime-kuma
                 pullPolicy: IfNotPresent
                 # Overrides the image tag whose default is the chart appVersion.
-                tag: "2.5.4"
+                tag: "2.5.13"
               ingress:
                 enabled: true
                 className: cilium
@@ -1902,7 +1902,7 @@ argoconfig:
         project: default
         source:
           repoURL: https://fluent.github.io/helm-charts
-          targetRevision: 0.58.2
+          targetRevision: 0.59.1
           helm:
             values: |-
               ## https://docs.fluentbit.io/manual/administration/configuring-fluent-bit/classic-mode/configuration-file
