@@ -1475,6 +1475,65 @@ argoconfig:
           syncOptions:
             - CreateNamespace=true
             - ServerSideApply=true
+    - name: loki-v3
+      enabled: true
+      spec:
+        project: default
+        source:
+          repoURL: https://grafana-community.github.io/helm-charts
+          targetRevision: 22.6.0
+          chart: loki
+          helm:
+            values: |-
+              fullnameOverride: loki-v3
+              deploymentMode: Monolithic
+              loki:
+                auth_enabled: false
+                commonConfig:
+                  replication_factor: 1
+                storage:
+                  type: filesystem
+                schemaConfig:
+                  configs:
+                    - from: "2024-04-01"
+                      store: tsdb
+                      object_store: filesystem
+                      schema: v13
+                      index:
+                        prefix: index_
+                        period: 24h
+                limits_config:
+                  retention_period: 720h
+                  reject_old_samples: true
+                  reject_old_samples_max_age: 168h
+                  ingestion_rate_mb: 4
+                  ingestion_burst_size_mb: 6
+                  volume_enabled: true
+                compactor:
+                  retention_enabled: true
+                  delete_request_store: filesystem
+              singleBinary:
+                replicas: 1
+                persistence:
+                  enabled: true
+                  size: 20Gi
+                  storageClass: local-path
+              backend: {replicas: 0}
+              read: {replicas: 0}
+              write: {replicas: 0}
+              gateway: {enabled: false}
+              chunksCache: {enabled: false}
+              resultsCache: {enabled: false}
+              lokiCanary: {enabled: false}
+              test: {enabled: false}
+        destination:
+          server: 'https://kubernetes.default.svc'
+          namespace: loki
+        syncPolicy:
+          automated: {}
+          syncOptions:
+            - CreateNamespace=true
+            - ServerSideApply=true
     - name: loki
       enabled: true
       spec:
