@@ -1,5 +1,5 @@
 # Arcane (Docker management UI). Replaces Portainer.
-# Secret `arcane-secrets` (keys ENCRYPTION_KEY, JWT_SECRET) is created by hand, not in Git.
+# Secret `arcane-secrets` (key ENCRYPTION_KEY) is created by hand, not in Git.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -35,25 +35,20 @@ spec:
     spec:
       containers:
         - name: arcane
-          image: ghcr.io/getarcaneapp/manager:v2.17.1
+          image: ghcr.io/getarcaneapp/manager:v3.4.2
           ports:
             - name: http
               containerPort: 3552
           env:
-            - name: APP_URL
+            - name: ARCANE_APP_URL
               value: https://arcane.sororlab.dev
             - name: TZ
               value: America/New_York
-            - name: ENCRYPTION_KEY
+            - name: ARCANE_ENCRYPTION_KEY
               valueFrom:
                 secretKeyRef:
                   name: arcane-secrets
                   key: ENCRYPTION_KEY
-            - name: JWT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: arcane-secrets
-                  key: JWT_SECRET
           volumeMounts:
             - name: data
               mountPath: /app/data
